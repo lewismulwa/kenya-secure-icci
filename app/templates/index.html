@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K E N Y A  S E C U R E | ICCI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div class="app">
+
+<header class="topbar">
+    <div class="brand">
+        <div class="crest">🇰🇪</div>
+        <div>
+            <h1>KENYA SECURE – ICCI</h1>
+            <p>Integrated Command, Control & Intelligence</p>
+        </div>
+    </div>
+    <div class="motto">MONITOR <span>•</span> PROTECT <span>•</span> RESPOND</div>
+    <div class="clock">
+        <strong id="clock">Loading...</strong>
+        <small>EAST AFRICAN TIME</small>
+    </div>
+    <div class="online"><i></i> DEVELOPMENT MODE</div>
+    <div class="admin">ADMIN<br><small>COMMAND CENTRE</small></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+    <nav>
+        <a class="active" href="/">◉ Live Operations</a>
+        <a href="#">♟ Personnel</a>
+        <a href="#">▰ Vehicles</a>
+        <a href="#">⚒ Patrol Management</a>
+        <a href="#">◎ Geofencing</a>
+        <a href="#">⚠ Incident Management</a>
+        <a href="#">▤ Intelligence Reports</a>
+        <a href="#">▥ Analytics</a>
+        <a href="#">⚙ System Settings</a>
+        <a href="#">⇥ Audit Logs</a>
+    </nav>
+    <div class="sidebar-footer">KENYA SECURE ICCI<br>Version 1.0.0</div>
+</aside>
+
+<main class="main">
+    <section class="stats">
+        <article class="stat"><span>♟</span><div><small>TOTAL PERSONNEL</small><h2 id="personnel">—</h2><small>Awaiting database</small></div></article>
+        <article class="stat"><span>◉</span><div><small>ON DUTY</small><h2 id="onduty">—</h2><small>Live records pending</small></div></article>
+        <article class="stat"><span>▰</span><div><small>VEHICLES</small><h2 id="vehicles">—</h2><small>Awaiting database</small></div></article>
+        <article class="stat"><span>⚠</span><div><small>ACTIVE INCIDENTS</small><h2 id="incidents">—</h2><small>Live records pending</small></div></article>
+    </section>
+
+    <section class="workspace">
+        <div class="panel map-panel">
+            <div class="panel-heading">LIVE TRACKING MAP — NAIROBI <span>GPS INTEGRATION PENDING</span></div>
+            <div id="map"></div>
+        </div>
+
+        <div class="right-column">
+            <div class="panel">
+                <div class="panel-heading">PERSONNEL STATUS</div>
+                <div class="empty">Personnel records will appear here when connected.</div>
+            </div>
+            <div class="panel events">
+                <div class="panel-heading">RECENT EVENTS</div>
+                <div class="empty">No operational events loaded.</div>
+            </div>
+            <div class="panel">
+                <div class="panel-heading">LIVE INCIDENT FEED</div>
+                <div class="empty">Incident integration pending.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bottom-grid">
+        <div class="panel analytics">
+            <div class="panel-heading">ANALYTICS OVERVIEW</div>
+            <div class="empty">Analytics will display verified operational data.</div>
+        </div>
+        <div class="panel activity">
+            <div class="panel-heading">OPERATIONAL ACTIVITY</div>
+            <div class="empty">Activity chart awaiting database integration.</div>
+        </div>
+    </section>
+    <footer>KENYA SECURE – ICCI | Security Intelligence Platform <span>Built for a Safer Kenya 🇰🇪</span></footer>
+</main>
+</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
