@@ -90,6 +90,111 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="/static/js/dashboard.js"></script>
+<script src="/static/js/dashboard.js?v=2"></script>
+
+<style>
+/* ICCI_INLINE_ICON_UPGRADE */
+.icci-icon {
+    width: 21px;
+    height: 21px;
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.sidebar nav a .icci-icon {
+    color: #35d49a;
+}
+.stat > span .icci-icon {
+    width: 26px;
+    height: 26px;
+    color: #35d49a;
+}
+.panel-heading .icci-icon {
+    margin-right: 9px;
+    color: #35d49a;
+}
+.crest .icci-icon {
+    width: 34px;
+    height: 34px;
+    color: #35d49a;
+}
+</style>
+
+<script>
+(() => {
+    const paths = {
+        home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>',
+        users: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+        vehicle: '<path d="M5 17h14l1-7H4z"/><path d="M5 10l2-5h10l2 5M7 17v3m10-3v3"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/>',
+        patrol: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>',
+        map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/>',
+        alert: '<path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/>',
+        report: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
+        chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/>',
+        settings: '<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.8z"/>',
+        audit: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+        clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+        database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>'
+    };
+
+    function icon(name) {
+        return `<svg class="icci-icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const navIcons = [
+            ['Live Operations', 'home'],
+            ['Personnel', 'users'],
+            ['Vehicles', 'vehicle'],
+            ['Patrol Management', 'patrol'],
+            ['Geofencing', 'map'],
+            ['Incident Management', 'alert'],
+            ['Intelligence Reports', 'report'],
+            ['Analytics', 'chart'],
+            ['System Settings', 'settings'],
+            ['Audit Logs', 'audit']
+        ];
+
+        document.querySelectorAll('.sidebar nav a').forEach(a => {
+            const label = a.textContent.trim();
+            const match = navIcons.find(([name]) => label.includes(name));
+            if (match) a.innerHTML = icon(match[1]) + `<span>${match[0]}</span>`;
+        });
+
+        const statIcons = ['users', 'patrol', 'vehicle', 'alert'];
+        document.querySelectorAll('.stat > span').forEach((el, i) => {
+            if (statIcons[i]) el.innerHTML = icon(statIcons[i]);
+        });
+
+        const headingIcons = [
+            ['PERSONNEL STATUS', 'users'],
+            ['RECENT EVENTS', 'clock'],
+            ['LIVE INCIDENT FEED', 'alert'],
+            ['ANALYTICS OVERVIEW', 'chart'],
+            ['OPERATIONAL ACTIVITY', 'database']
+        ];
+
+        document.querySelectorAll('.panel-heading').forEach(el => {
+            const label = el.textContent.trim();
+            const match = headingIcons.find(([name]) => label.includes(name));
+            if (match) el.innerHTML = icon(match[1]) + `<span>${match[0]}</span>`;
+        });
+
+        const crest = document.querySelector('.crest');
+        if (crest) crest.innerHTML = icon('patrol');
+    });
+})();
+</script>
+
 </body>
 </html>
